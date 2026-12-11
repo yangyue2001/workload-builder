@@ -6,7 +6,7 @@
 	url = https://github.com/camel-cdr/rvv-bench
 [submodule "bootloader/LibCheckpointAlpha"]
 	path = bootloader/LibCheckpointAlpha
-	url = https://github.com/openxiangshan/LibCheckpointAlpha
+	url = https://github.com/yangyue2001/LibCheckpointAlpha
 [submodule "workloads/am/riscv-tests/source"]
 	path = workloads/am/riscv-tests/source
 	url = https://github.com/OpenXiangShan/riscv-tests

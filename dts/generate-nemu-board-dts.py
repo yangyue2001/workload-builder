@@ -53,6 +53,7 @@ def parse_name(name):
         "boom-mem2g": (1, 2 << 30),
         "boom-fpga-mem2g": (1, 2 << 30),
         "xiangshan-fpga-AIA-mem16g": (1, 16 << 30),
+        "rvb23-fpga": (1, 2 << 30),
     }
     if name in fixed:
         return fixed[name]
@@ -255,7 +256,7 @@ def render_profile(profile_name, *, nr_harts=1, memory=None,
             sorted(ext for ext in isa if len(ext) > 1)))
 
     nemu = profile_name == "nemu"
-    fpga = profile_name == "fpga-noaia-novec"
+    fpga = profile_name in {"fpga-noaia-novec", "rvb23"}
     cpu_props = cache_properties(nemu=nemu)
     if fpga:
         cpu_props += f"\ntimebase-frequency = <{timebase_freq}>;"
@@ -274,13 +275,14 @@ def render_profile(profile_name, *, nr_harts=1, memory=None,
     gen = DTSGen(
         compatible="freechips,rocketchip-unknown-dev",
         model={"fpga-noaia-novec": "xiangshan,Kunminghu-dev",
+               "rvb23": "xiangshan,Kunminghu-dev",
                "qemu-nemu": "qemu,nemu",
                "nemu": "freechips,rocketchip-unknown"}[profile_name],
         cpu_compatibles=["UCAS,COOSCA1.0" if nemu else "ICT,xiangshan", "riscv"],
         isa_extensions=DTSGen.sort_isa_extensions(sorted(isa)),
         legacy_isa=legacy_isa,
         nr_harts=nr_harts,
-        mmu_type=mmu_type or ("riscv,sv39" if nemu else "riscv,sv48"),
+        mmu_type=mmu_type or ("riscv,sv39" if profile_name in {"nemu", "rvb23"} else "riscv,sv48"),
         timebase_freq=timebase_freq,
         memories=[(DRAM_BASE, size)],
         reserved_memories=[],
@@ -370,7 +372,11 @@ def render(name, isa_config_name=None):
                      or name.startswith("xiangshan-qemu-nemu"))):
         raise ValueError("--isa-config is supported by the FPGA noAIA and qemu-nemu profiles only")
 
-    if name.startswith("xiangshan-fpga-noAIA"):
+    if name == "rvb23-fpga":
+        return render_profile(
+            "rvb23", nr_harts=nr_harts, memory=memory,
+            mmu_type="riscv,sv39", vector_mode="remove")
+    elif name.startswith("xiangshan-fpga-noAIA"):
         return render_profile(
             "fpga-noaia-novec", nr_harts=nr_harts, memory=memory,
             isa_config_name=isa_config_name,

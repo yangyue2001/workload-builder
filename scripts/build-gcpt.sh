@@ -31,6 +31,9 @@ case "$GCPT_IMPLEMENTATION" in
             nutshell|nutshell-*)
                 make -C "$GCPT_BUILD_DIR" nutshell
                 ;;
+            rvb23|rvb23-*)
+                make -C "$GCPT_BUILD_DIR" rvb23
+                ;;
             *)
                 make -C "$GCPT_BUILD_DIR"
                 ;;

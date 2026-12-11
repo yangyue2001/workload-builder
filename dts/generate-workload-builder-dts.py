@@ -51,7 +51,7 @@ def render(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=["fpga-noaia-novec", "qemu-nemu", "nemu"],
+    parser.add_argument("--profile", choices=["fpga-noaia-novec", "qemu-nemu", "nemu", "rvb23"],
                         default="fpga-noaia-novec")
     parser.add_argument("--harts", type=positive_int, default=1)
     memory = parser.add_mutually_exclusive_group()

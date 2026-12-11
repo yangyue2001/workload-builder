@@ -18,7 +18,7 @@ python3 dts/generate-workload-builder-dts.py \
   --output /tmp/custom-fpga.dts.in
 ```
 
-Supported profiles are `fpga-noaia-novec`, `qemu-nemu`, and `nemu`. Use
+Supported profiles are `fpga-noaia-novec`, `qemu-nemu`, `nemu`, and `rvb23`. Use
 `--harts 2..128` with `qemu-nemu` for multi-hart output. `--memory-gib` and
 `--memory-size` select the DRAM capacity; `--no-vector` removes vector ISA
 declarations. This CLI is for inspecting or exporting a profile; Make selects
@@ -36,8 +36,10 @@ python3 dts/generate-nemu-board-dts.py \
 ```
 
 Built-in names include the `xiangshan`, `yanqihu`, `nutshell`, and `spike`
-profiles, FPGA noAIA names, and QEMU `nemu` names of the form
-`<board>[-<harts>hart][-mem<size>g][-novec]`. Unknown names use a matching
+profiles, FPGA noAIA names, QEMU `nemu` names of the form
+`<board>[-<harts>hart][-mem<size>g][-novec]`, and `rvb23-fpga`.
+`rvb23-fpga` reuses the FPGA noAIA board and advertises the RVB23 mandatory
+ISA with Sv39. It does not advertise V, H, Zfh, or AIA. Unknown names use a matching
 custom template passed through `--custom-template-dir`; otherwise generation
 fails with an `unsupported DTS basename` error.
 

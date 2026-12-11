@@ -25,5 +25,10 @@
     "memory_size": 134217728,
     "isa_extensions": ["i", "m", "a", "f", "d", "c", "h", "v"],
     "legacy_isa": "rv64imafdchv"
+  },
+  "rvb23": {
+    "memory_size": 2147483648,
+    "isa_extensions": ["i", "m", "a", "f", "d", "c", "b", "zicsr", "zifencei", "zba", "zbb", "zbs", "zicntr", "zihpm", "zihintpause", "zihintntl", "ziccif", "ziccrse", "ziccamoa", "zicclsm", "za64rs", "zic64b", "zicbom", "zicbop", "zicboz", "zkt", "zicond", "zimop", "zcmop", "zcb", "zfa", "zawrs", "ss1p13", "svnapot", "svbare", "sv39", "svade", "ssccptr", "sstvecd", "sstvala", "sscounterenw", "svpbmt", "svinval", "sstc", "sscofpmf", "ssu64xl"],
+    "legacy_isa": "rv64imafdcb_ss1p13_ssccptr_sscofpmf_sscounterenw_sstc_sstvala_sstvecd_ssu64xl_sv39_svpbmt_svade_svbare_svinval_svnapot_za64rs_zawrs_zba_zbb_zbs_zcb_zcmop_zfa_zic64b_zicbop_zicbom_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihpm_zihintpause_zihintntl_zimop_zkt"
   }
 }
